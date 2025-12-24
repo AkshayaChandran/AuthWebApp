@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h2>Welcome to Your Dashboard</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card text-white bg-primary mb-3">
+                                <div class="card-header">Account Info</div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Profile Details</h5>
+                                    <p class="card-text">
+                                        <strong>Email:</strong> @ViewBag.Email<br>
+                                        <strong>Last Login:</strong> @ViewBag.LastLoginAt<br>
+                                        <strong>Account Created:</strong> @ViewBag.CreatedAt
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card text-white bg-success mb-3">
+                                <div class="card-header">Quick Actions</div>
+                                <div class="card-body">
+                                    <h5 class="card-title">What would you like to do?</h5>
+                                    <div class="d-grid gap-2">
+                                        <a href="@Url.Action("UserProfile", "Dashboard")" class="btn btn-light">View Profile</a>
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                            <a href="@Url.Action("AdminPanel", "Dashboard")" class="btn btn-warning">Admin Panel</a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card text-white bg-warning mb-3">
+                                <div class="card-header">Security</div>
+                                <div class="card-body">
+                                    <h5 class="card-title">Account Security</h5>
+                                    <p>Your account is protected with ASP.NET Identity.</p>
+                                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-grid">
+                                        <button type="submit" class="btn btn-danger">Logout</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
